@@ -4,6 +4,12 @@
         android:id="@+id/menu_profile"
         android:title="Profile" />
     <item
+        android:id="@+id/menu_contacts"
+        android:title="Contacts" />
+    <item
+        android:id="@+id/menu_friend_suggestions"
+        android:title="Friend Suggestions" />
+    <item
         android:id="@+id/menu_sort_date"
         android:title="Sort by Date" />
     <item

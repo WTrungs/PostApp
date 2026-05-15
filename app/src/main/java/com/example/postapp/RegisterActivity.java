@@ -4,6 +4,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.EditText;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
@@ -26,6 +27,12 @@ public class RegisterActivity extends AppCompatActivity {
             return insets;
         });
         var createButton = findViewById(R.id.createButton);
+        TextView backToLoginLink = findViewById(R.id.backToLoginLink);
+        backToLoginLink.setOnClickListener(v -> {
+            Intent intent = new Intent(RegisterActivity.this, LoginActivity.class);
+            startActivity(intent);
+            finish();
+        });
         createButton.setOnClickListener(new View.OnClickListener()
         {
             @Override

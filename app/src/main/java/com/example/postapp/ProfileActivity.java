@@ -19,7 +19,7 @@ public class ProfileActivity extends AppCompatActivity {
     Account account;
     TextView profileTitle;
     EditText nameTextBox, emailTextBox, addressTextBox, avatarUrlTextBox, descTextBox;
-    AppCompatButton logoutButton, saveButton;
+    AppCompatButton logoutButton, saveButton, homeButton;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -34,9 +34,12 @@ public class ProfileActivity extends AppCompatActivity {
         email = getIntent().getStringExtra("email");
         account = AccountStorage.GetAccount(email);
         initViews();
-        if (account != null) {
-            fillData();
+        if (account == null) {
+            Toast.makeText(this, "Lỗi: Không tìm thấy tài khoản!", Toast.LENGTH_SHORT).show();
+            navigateToPostOrLogin();
+            return;
         }
+        fillData();
         saveButton.setOnClickListener(v -> handleSave());
         logoutButton.setOnClickListener(v -> {
             AccountStorage.setCurrentAccount(null);
@@ -44,6 +47,7 @@ public class ProfileActivity extends AppCompatActivity {
             startActivity(intent);
             finish();
         });
+        homeButton.setOnClickListener(v -> navigateToPostOrLogin());
     }
 
     private void initViews() {
@@ -55,6 +59,7 @@ public class ProfileActivity extends AppCompatActivity {
         descTextBox = findViewById(R.id.descTextBox);
         logoutButton = findViewById(R.id.logoutButton);
         saveButton = findViewById(R.id.saveButton);
+        homeButton = findViewById(R.id.homeButton);
     }
 
     private void fillData() {
@@ -65,7 +70,11 @@ public class ProfileActivity extends AppCompatActivity {
         avatarUrlTextBox.setText(account.getAvatarUrl());
         descTextBox.setText(account.getDescription());
         Account currentAccount = AccountStorage.getCurrentAccount();
-        if (!currentAccount.getEmail().equals(email)) {
+        if (currentAccount == null) {
+            navigateToPostOrLogin();
+            return;
+        }
+        if (!ContactStorage.normalizeEmail(currentAccount.getEmail()).equals(ContactStorage.normalizeEmail(email))) {
             disableProfile();
         }
     }
@@ -77,6 +86,23 @@ public class ProfileActivity extends AppCompatActivity {
         avatarUrlTextBox.setEnabled(false);
         descTextBox.setEnabled(false);
         saveButton.setEnabled(false);
+        saveButton.setVisibility(View.GONE);
+        logoutButton.setVisibility(View.GONE);
+    }
+
+    private void navigateToPostOrLogin() {
+        Account currentAccount = AccountStorage.getCurrentAccount();
+        if (currentAccount == null) {
+            Toast.makeText(this, "Lỗi: Vui lòng đăng nhập!", Toast.LENGTH_SHORT).show();
+            Intent intent = new Intent(ProfileActivity.this, LoginActivity.class);
+            startActivity(intent);
+            finish();
+            return;
+        }
+        Intent intent = new Intent(ProfileActivity.this, PostActivity.class);
+        intent.putExtra("email", currentAccount.getEmail());
+        startActivity(intent);
+        finish();
     }
 
     private void handleSave() {

@@ -129,6 +129,12 @@ public class PostActivity extends AppCompatActivity {
             Intent intent = new Intent(PostActivity.this, ProfileActivity.class);
             intent.putExtra("email", currentUser.getEmail());
             startActivity(intent);
+        } else if (id == R.id.menu_contacts) {
+            Intent intent = new Intent(PostActivity.this, ContactActivity.class);
+            startActivity(intent);
+        } else if (id == R.id.menu_friend_suggestions) {
+            Intent intent = new Intent(PostActivity.this, FriendSuggestionActivity.class);
+            startActivity(intent);
         } else if (id == R.id.menu_sort_date) {
             currentPostComparator = (Post a, Post b) -> Long.compare(b.getPostTime(), a.getPostTime());
             refreshPostList();

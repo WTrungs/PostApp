@@ -78,5 +78,12 @@
             android:layout_gravity="center_horizontal"
             android:text="Create" />
 
+        <TextView
+            android:id="@+id/backToLoginLink"
+            style="@style/Link"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="18dp"
+            android:text="Back to Login" />
+
     </LinearLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

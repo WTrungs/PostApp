@@ -26,25 +26,26 @@ public class AccountStorage {
     }
 
     public static boolean CheckExistedAccount(String email) {
-        return emailMap.containsKey(email);
+        return emailMap.containsKey(ContactStorage.normalizeEmail(email));
     }
 
     public static void AddAccount(Account newAccount) {
         accountMap.put(newAccount.getId(), newAccount);
-        emailMap.put(newAccount.getEmail(), newAccount.getId());
+        emailMap.put(ContactStorage.normalizeEmail(newAccount.getEmail()), newAccount.getId());
     }
 
     public static void RemoveAccount(String email) {
-        if (emailMap.containsKey(email)) {
-            int id = emailMap.get(email);
+        String normalizedEmail = ContactStorage.normalizeEmail(email);
+        if (emailMap.containsKey(normalizedEmail)) {
+            int id = emailMap.get(normalizedEmail);
             accountMap.remove(id);
-            emailMap.remove(email);
+            emailMap.remove(normalizedEmail);
         }
     }
 
     public static Account GetAccount(String email) {
         if (CheckExistedAccount(email)) {
-            int id = emailMap.get(email);
+            int id = emailMap.get(ContactStorage.normalizeEmail(email));
             return accountMap.get(id);
         }
         return null;
@@ -59,14 +60,16 @@ public class AccountStorage {
     }
 
     public static boolean UpdateEmail(String oldEmail, String newEmail) {
-        if (!CheckExistedAccount(oldEmail) || CheckExistedAccount(newEmail)) {
+        String normalizedOldEmail = ContactStorage.normalizeEmail(oldEmail);
+        String normalizedNewEmail = ContactStorage.normalizeEmail(newEmail);
+        if (!CheckExistedAccount(normalizedOldEmail) || CheckExistedAccount(normalizedNewEmail)) {
             return false;
         }
-        int currentId = emailMap.get(oldEmail);
+        int currentId = emailMap.get(normalizedOldEmail);
         Account account = accountMap.get(currentId);
         account.setEmail(newEmail);
-        emailMap.remove(oldEmail);
-        emailMap.put(newEmail, currentId);
+        emailMap.remove(normalizedOldEmail);
+        emailMap.put(normalizedNewEmail, currentId);
         return true;
     }
 }

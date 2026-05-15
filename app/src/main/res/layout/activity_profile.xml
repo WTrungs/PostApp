@@ -95,19 +95,33 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center_horizontal"
-            android:orientation="horizontal">
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:orientation="horizontal">
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/saveButton"
+                    style="@style/Button"
+                    android:layout_marginRight="20dp"
+                    android:paddingHorizontal="40dp"
+                    android:text="Save" />
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/logoutButton"
+                    style="@style/Button"
+                    android:text="Logout" />
+            </LinearLayout>
 
             <androidx.appcompat.widget.AppCompatButton
-                android:id="@+id/saveButton"
+                android:id="@+id/homeButton"
                 style="@style/Button"
-                android:layout_marginRight="20dp"
-                android:paddingHorizontal="40dp"
-                android:text="Save" />
-
-            <androidx.appcompat.widget.AppCompatButton
-                android:id="@+id/logoutButton"
-                style="@style/Button"
-                android:text="Logout" />
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="12dp"
+                android:text="Post" />
         </LinearLayout>
     </LinearLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>
