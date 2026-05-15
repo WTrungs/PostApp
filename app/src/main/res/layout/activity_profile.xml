@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".ProfileActivity">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        tools:layout_editor_absoluteX="1dp"
+        tools:layout_editor_absoluteY="1dp">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="25dp">
+
+            <TextView
+                android:id="@+id/profileTitle"
+                style="@style/Title"
+                android:text="Alice!"
+                android:layout_gravity="center_vertical"
+                android:layout_marginRight="25dp"/>
+
+            <ImageView
+                android:id="@+id/avatarImage"
+                android:layout_width="123dp"
+                android:layout_height="76dp"
+                app:srcCompat="@drawable/image_icon" />
+        </LinearLayout>
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingStart="60dp"
+            android:paddingEnd="60dp"
+            android:orientation="vertical">
+            <TextView
+                android:id="@+id/nameLabel"
+                style="@style/Label"
+                android:text="@string/nameLabel" />
+
+            <EditText
+                android:id="@+id/nameTextBox"
+                style="@style/TextBox" />
+
+            <TextView
+                android:id="@+id/emailLabel"
+                style="@style/Label"
+                android:text="@string/emailLabel" />
+
+            <EditText
+                android:id="@+id/emailTextBox"
+                style="@style/TextBox"
+                android:inputType="textEmailAddress" />
+
+            <TextView
+                android:id="@+id/addressLabel"
+                style="@style/Label"
+                android:text="Address" />
+
+            <EditText
+                android:id="@+id/addressTextBox"
+                style="@style/TextBox" />
+
+            <TextView
+                android:id="@+id/avatarUrlLabel"
+                style="@style/Label"
+                android:text="Avatar URL"/>
+
+            <EditText
+                android:id="@+id/avatarUrlTextBox"
+                style="@style/TextBox" />
+
+            <TextView
+                android:id="@+id/descLabel"
+                style="@style/Label"
+                android:text="Description"/>
+
+            <EditText
+                android:id="@+id/descTextBox"
+                style="@style/TextBox"
+                android:layout_height="92dp"
+                android:ems="10"
+                android:gravity="start|top"
+                android:hint=""
+                android:inputType="textMultiLine" />
+
+        </LinearLayout>
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:orientation="horizontal">
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/saveButton"
+                style="@style/Button"
+                android:layout_marginRight="20dp"
+                android:paddingHorizontal="40dp"
+                android:text="Save" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/logoutButton"
+                style="@style/Button"
+                android:text="Logout" />
+        </LinearLayout>
+    </LinearLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".PostActivity">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="20dp">
+
+            <EditText
+                android:id="@+id/ideaTextBox"
+                style="@style/TextBox"
+                android:layout_width="match_parent"
+                android:layout_toStartOf="@id/postButton"
+                android:layout_height="wrap_content"
+                android:layout_alignParentStart="true"
+                android:layout_centerVertical="true"
+                android:hint="Write your ideas!!!"
+                android:inputType="textMultiLine"
+                android:lines="2"/>
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/postButton"
+                style="@style/Button"
+                android:text="Post"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="10dp"
+                android:layout_alignParentEnd="true"/>
+        </RelativeLayout>
+
+        <ListView
+            android:id="@+id/postListView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:divider="@android:color/transparent"
+            android:dividerHeight="0dp"/>
+
+    </LinearLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

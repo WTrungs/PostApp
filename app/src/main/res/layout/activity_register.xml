@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".RegisterActivity">
+
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:paddingStart="60dp"
+        android:paddingEnd="60dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <TextView
+            android:id="@+id/registerTitle"
+            style="@style/Title"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="40dp"
+            android:layout_marginBottom="35dp"
+            android:textAlignment="gravity"
+            android:text="Register" />
+
+        <TextView
+            android:id="@+id/nameLabel"
+            style="@style/Label"
+            android:text="@string/nameLabel" />
+
+        <EditText
+            android:id="@+id/nameTextBox"
+            style="@style/TextBox" />
+
+        <TextView
+            android:id="@+id/emailLabel"
+            style="@style/Label"
+            android:text="@string/emailLabel" />
+
+        <EditText
+            android:id="@+id/emailTextBox"
+            style="@style/TextBox"
+            android:inputType="textEmailAddress" />
+
+        <TextView
+            android:id="@+id/passwordLabel"
+            style="@style/Label"
+            android:text="@string/passwordLabel" />
+
+        <EditText
+            android:id="@+id/passwordTextBox"
+            style="@style/TextBox"
+            android:hint=""
+            android:inputType="textPassword"
+            android:letterSpacing="0.5"
+            android:text="hello" />
+
+        <TextView
+            android:id="@+id/confirmLabel"
+            style="@style/Label"
+            android:text="@string/confirmLabel" />
+
+        <EditText
+            android:id="@+id/confirmTextBox"
+            style="@style/TextBox"
+            android:hint=""
+            android:inputType="textPassword"
+            android:layout_marginBottom="45dp"
+            android:letterSpacing="0.5"
+            android:text="hello"/>
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/createButton"
+            style="@style/Button"
+            android:layout_gravity="center_horizontal"
+            android:text="Create" />
+
+    </LinearLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>
